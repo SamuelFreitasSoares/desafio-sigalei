@@ -2,15 +2,48 @@
 
 ## Como rodar
 
+
+**Opção 1 - Usando 'uv' (Recomendado, baixa a versão do Python necessária automaticamente)**
 ```bash
+# Clonar o Repositório
+git clone https://github.com/SamuelFreitasSoares/desafio-sigalei
+cd .\desafio-sigalei\
+
+# instalar o gerenciador de dependências 'uv' caso não tenha
+pip install uv
+
+uv venv --python 3.14.4
+.venv\Scripts\activate
+
+uv pip install -r requirements.txt
+
+# Testar o verificador nos documentos coletados
+uv run python verificar.py --inicio 2026-09-29 --fim 2026-11-27
+
+# Teste do verificador (injeta falhas em cópia temporária)
+uv run python testar_verificador.py
+
+# (Opcional) Coleta dos últimos 60 dias 
+uv run python coletar.py
+
+# (Opcional) Teste rápido com 1 edição (ou --sobrescrever para recomeçar do zero)
+uv run python coletar.py --limite 1
+```
+
+**Opção 2 - Python tradicional (Requer Python 3.14.4)**
+```bash
+# Clonar o Repositório
+git clone https://github.com/SamuelFreitasSoares/desafio-sigalei
+cd .\desafio-sigalei\
+
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 
-# Coleta dos últimos 60 dias 
+# (Opcional) Coleta dos últimos 60 dias 
 python coletar.py
 
-# Teste rápido com 1 edição (ou --sobrescrever para recomeçar do zero)
+# (Opcional) Teste rápido com 1 edição (ou --sobrescrever para recomeçar do zero)
 python coletar.py --limite 1
 
 # Verificação offline (termina com erro se qualquer fonte falhar)
