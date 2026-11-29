@@ -49,3 +49,15 @@
 	- adicionei no ``verificar.py`` comando para selecionar o arquivo a ser verificado
 - Comecei a ler todos os arquivos .md um a um, ajustando detalhes desatualizados, informações desnecessárias, etc.
 - Enviei o projeto para o repositório no Github
+### 29/11/2026
+- Atualizei a documentação do projeto para garantir reprodutibilidade em outros sistemas.
+- Enviei um email informando a conclusão do projeto
+	- Recebi uma resposta que indica que é possível obter os arquivos de Fortaleza sem burlar bloqueios. Vou tentar encontrar essa maneira sem quebrar as regras do desafio, mas acho que não terei tempo de implementar antes do fechamento.
+		- Pedi para o Gemini me guiar para obter informações sobre como o servidor faz as requisições e se é possível obter os dados sem quebrar a regra sobre burlar bloqueios.
+			- Pelo visto não é possível, pelo menos através do link fornecido pelo desafio, de coletar automaticamente sem nenhum tipo de spoofing ou proxy (o que vai contra as regras). No HEADER da requisição vem ``access-control-allow-credentials: true`` e ``access-control-allow-headers: Authorization, Content-Type`` A API /api/search exige que os cookies de credencial da sessão sejam enviados junto com a requisição
+			- ``content-security-policy: {...} script-src 'self' 'nonce-Qi8NbWuOJX'``: A página injeta um nonce criptográfico único por sessão para executar o JavaScript responsável por validar o navegador e gerar o cookie de acesso.
+			- Tentei buscar outras soluções com ajuda do Gemini mas não consegui encontrar uma que não envolva burlar ou obter acesso por outros meios.
+	- Outra parte da resposta menciona extração com 100% de precisão com IA. Concordo que usar uma IA para analisar os PDFs aumentaria a precisão mas não consegui pensar numa forma de implementar isso de maneira simples e com custo baixo (outro fator destacado no email).
+		- Uma LLM na núvem cobraria alguns centavos de dolar por página escaneada. para os pdfs de 60 dias de duas cidades é possível que o custo compense mas para escanear diariamente +1200 diários (o desafio menciona que a empresa monitora mais de 1200 cidades), o custo pode crescer pra valores exorbitantes.
+		- Apesar disso, devido a natureza da SigaLei, usando IA para auxiliar a tomada de decisão de empresas com relação à alterações ou adição/revogação de Leis pelo Brasil todo, torna-se de fato imprescindível uma alta qualidade dos textos extraídos para garantir que a IA não tome decisões erradas ou alucine informações novas e com impactos desastrosos.
+		- A solução utilizando OCR local é gratuita, apesar de não ser perfeita. Não consegui ver uma maneira de melhorar ainda mais a precisão sem adicionar muita complexidade, no máximo poderia levantar uma "flag" sempre que o texto saír corrompido pra checagem/escrita manual depois. No fim, é sempre uma questão de equilibrar *Custo X Benefício* .
