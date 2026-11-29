@@ -2,15 +2,24 @@
 
 ## Como rodar
 
+**Opção 1 - Usando 'uv' (Recomendado, baixa a versão do Python necessária automaticamente)**
+```bash
+pip install uv
+uv venv --python 3.14.4
+uv pip install -r requirements.txt
+uv run python verificar.py --inicio 2026-09-29 --fim 2026-11-27
+```
+
+**Opção 2 - Python tradicional (Requer Python 3.14.4)**
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 
-# Coleta dos últimos 60 dias 
+# (Opcional) Coleta dos últimos 60 dias 
 python coletar.py
 
-# Teste rápido com 1 edição (ou --sobrescrever para recomeçar do zero)
+# (Opcional) Teste rápido com 1 edição (ou --sobrescrever para recomeçar do zero)
 python coletar.py --limite 1
 
 # Verificação offline (termina com erro se qualquer fonte falhar)

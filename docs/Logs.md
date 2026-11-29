@@ -49,3 +49,5 @@
 	- adicionei no ``verificar.py`` comando para selecionar o arquivo a ser verificado
 - Comecei a ler todos os arquivos .md um a um, ajustando detalhes desatualizados, informações desnecessárias, etc.
 - Enviei o projeto para o repositório no Github
+### 29/11/2026
+- Atualizei a documentação do projeto para garantir reprodutibilidade em outros sistemas.
